@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "mode": "docker",
+  "default_input": "DROP",
+  "default_output": "ACCEPT",
+  "egress": "any",
+  "allow_ping": false,
+  "rollback_seconds": 180,
+  "ssh": {
+    "port": 2222,
+    "allow": [
+      "203.0.113.8/32"
+    ]
+  },
+  "rules": [
+    {
+      "id": "R001",
+      "protocol": "tcp",
+      "port": 8080,
+      "source": "198.51.100.0/24",
+      "comment": "办公网访问容器入口",
+      "enabled": true,
+      "expires_at": null
+    },
+    {
+      "id": "R002",
+      "protocol": "udp",
+      "port": 161,
+      "source": "192.0.2.10/32",
+      "comment": "监控服务器",
+      "enabled": true,
+      "expires_at": null
+    },
+    {
+      "id": "R003",
+      "protocol": "tcp",
+      "port": 443,
+      "source": "0.0.0.0/0",
+      "comment": "公网 HTTPS，示例中未启用",
+      "enabled": false,
+      "expires_at": null
+    }
+  ]
+}
